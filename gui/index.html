@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RouteBite | Intelligent Delivery System</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">R</div>
+
+            <div>
+                <h2>RouteBite</h2>
+                <p>Delivery Intelligence</p>
+            </div>
+        </div>
+
+
+        <nav>
+
+            <button class="nav-item active"
+                    onclick="showPage('dashboard', this)">
+                Dashboard
+            </button>
+
+            <button class="nav-item"
+                    onclick="showPage('orders', this)">
+                Orders
+            </button>
+
+            <button class="nav-item"
+                    onclick="showPage('resources', this)">
+                Resources
+            </button>
+
+            <button class="nav-item"
+                    onclick="showPage('dispatch', this)">
+                Smart Dispatch
+            </button>
+
+            <button class="nav-item"
+                    onclick="showPage('network', this)">
+                Live Network
+            </button>
+
+            <button class="nav-item"
+                    onclick="showPage('algorithms', this)">
+                Algorithm Lab
+            </button>
+
+            <button class="nav-item"
+                    onclick="showPage('analytics', this)">
+                Performance
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <span class="status-dot"></span>
+
+            C Backend Ready
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1 id="page-title">
+                    Dashboard
+                </h1>
+
+                <p>
+                    Intelligent food delivery optimization system
+                </p>
+
+            </div>
+
+
+            <div class="system-status">
+
+                <span class="status-dot"></span>
+
+                SYSTEM ONLINE
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard"
+                 class="page active-page">
+
+            <div class="hero">
+
+                <div>
+
+                    <p class="eyebrow">
+                        REAL-TIME DELIVERY INTELLIGENCE
+                    </p>
+
+                    <h2>
+                        Optimize every delivery.
+                    </h2>
+
+                    <p>
+                        RouteBite combines routing,
+                        scheduling and algorithmic
+                        optimization to improve
+                        food delivery operations.
+                    </p>
+
+                    <button
+                        class="primary-btn"
+                        onclick="openDispatch()">
+
+                        Start Smart Dispatch
+
+                    </button>
+
+                </div>
+
+
+                <div class="hero-route">
+
+                    <div class="route-node restaurant">
+                        R
+                    </div>
+
+                    <div class="route-line"></div>
+
+                    <div class="route-node rider">
+                        D
+                    </div>
+
+                    <div class="route-line"></div>
+
+                    <div class="route-node customer">
+                        C
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- STATS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <p>Total Orders</p>
+
+                    <h3 id="total-orders">
+                        0
+                    </h3>
+
+                    <span>Today's orders</span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <p>Active Riders</p>
+
+                    <h3 id="active-riders">
+                        0
+                    </h3>
+
+                    <span>Available for delivery</span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <p>Restaurants</p>
+
+                    <h3 id="restaurant-count">
+                        0
+                    </h3>
+
+                    <span>Connected kitchens</span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <p>Active Deliveries</p>
+
+                    <h3 id="active-deliveries">
+                        0
+                    </h3>
+
+                    <span>Currently assigned</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTIVITY -->
+
+            <div class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <h3>
+                            System Overview
+                        </h3>
+
+                        <p>
+                            Current RouteBite operating status
+                        </p>
+
+                    </div>
+
+                    <span class="badge">
+                        LIVE
+                    </span>
+
+                </div>
+
+
+                <div class="overview-grid">
+
+                    <div>
+                        <span>Routing Engine</span>
+                        <strong>Dijkstra</strong>
+                    </div>
+
+                    <div>
+                        <span>City Nodes</span>
+                        <strong>8</strong>
+                    </div>
+
+                    <div>
+                        <span>Optimization</span>
+                        <strong>Enabled</strong>
+                    </div>
+
+                    <div>
+                        <span>Disruption Engine</span>
+                        <strong>Online</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ORDERS -->
+
+        <section id="orders"
+                 class="page">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Order Management</h2>
+
+                    <p>
+                        Add, search and manage delivery orders.
+                    </p>
+
+                </div>
+
+                <button
+                    class="primary-btn"
+                    onclick="showOrderForm()">
+
+                    + Add Order
+
+                </button>
+
+            </div>
+
+
+            <div id="order-form"
+                 class="panel hidden">
+
+                <h3>Add New Order</h3>
+
+
+                <div class="form-grid">
+
+                    <input
+                        id="order-id"
+                        type="number"
+                        placeholder="Order ID">
+
+                    <input
+                        id="customer-name"
+                        type="text"
+                        placeholder="Customer Name">
+
+                    <input
+                        id="order-restaurant"
+                        type="number"
+                        placeholder="Restaurant ID">
+
+                    <input
+                        id="destination"
+                        type="number"
+                        min="0"
+                        max="7"
+                        placeholder="Destination Node 0-7">
+
+                    <input
+                        id="prep-time"
+                        type="number"
+                        placeholder="Preparation Time">
+
+                    <select id="priority">
+
+                        <option value="0">
+                            Normal Priority
+                        </option>
+
+                        <option value="1">
+                            High Priority
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    class="primary-btn"
+                    onclick="addOrderGUI()">
+
+                    Save Order
+
+                </button>
+
+            </div>
+
+
+            <div class="panel">
+
+                <table>
+
+                    <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Restaurant</th>
+                        <th>Destination</th>
+                        <th>Prep Time</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+
+                    </tr>
+
+                    </thead>
+
+
+                    <tbody id="orders-table">
+
+                    <tr>
+
+                        <td colspan="7"
+                            class="empty">
+
+                            No orders added yet.
+
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESOURCES -->
+
+        <section id="resources"
+                 class="page">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Delivery Resources
+                    </h2>
+
+                    <p>
+                        Restaurants and delivery riders.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="two-column">
+
+                <div class="panel">
+
+                    <h3>Restaurants</h3>
+
+                    <div class="form-stack">
+
+                        <input
+                            id="restaurant-id"
+                            type="number"
+                            placeholder="Restaurant ID">
+
+                        <input
+                            id="restaurant-name"
+                            type="text"
+                            placeholder="Restaurant Name">
+
+                        <input
+                            id="restaurant-node"
+                            type="number"
+                            min="0"
+                            max="7"
+                            placeholder="Location Node">
+
+                        <button
+                            class="primary-btn"
+                            onclick="addRestaurantGUI()">
+
+                            Add Restaurant
+
+                        </button>
+
+                    </div>
+
+
+                    <div id="restaurant-list"
+                         class="resource-list">
+
+                        <p class="empty">
+                            No restaurants.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <h3>Riders</h3>
+
+                    <div class="form-stack">
+
+                        <input
+                            id="rider-id"
+                            type="number"
+                            placeholder="Rider ID">
+
+                        <input
+                            id="rider-name"
+                            type="text"
+                            placeholder="Rider Name">
+
+                        <input
+                            id="rider-node"
+                            type="number"
+                            min="0"
+                            max="7"
+                            placeholder="Current Node">
+
+                        <input
+                            id="rider-capacity"
+                            type="number"
+                            placeholder="Capacity">
+
+                        <button
+                            class="primary-btn"
+                            onclick="addRiderGUI()">
+
+                            Add Rider
+
+                        </button>
+
+                    </div>
+
+
+                    <div id="rider-list"
+                         class="resource-list">
+
+                        <p class="empty">
+                            No riders.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SMART DISPATCH -->
+
+        <section id="dispatch"
+                 class="page">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Smart Dispatch
+                    </h2>
+
+                    <p>
+                        Assign riders and calculate
+                        optimized delivery routes.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel dispatch-panel">
+
+                <label>
+                    Select Order
+                </label>
+
+                <select id="dispatch-order">
+
+                    <option value="">
+                        No orders available
+                    </option>
+
+                </select>
+
+
+                <button
+                    class="primary-btn"
+                    onclick="simulateDispatch()">
+
+                    Optimize Delivery
+
+                </button>
+
+
+                <div id="dispatch-result"
+                     class="dispatch-result hidden">
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LIVE NETWORK -->
+
+        <section id="network"
+                 class="page">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Live Delivery Network
+                    </h2>
+
+                    <p>
+                        Visualize routes and simulate
+                        road disruptions.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="network-layout">
+
+                <div class="panel">
+
+                    <div class="city-map">
+
+                        <div class="map-node n0">0</div>
+                        <div class="map-node n1">1</div>
+                        <div class="map-node n2">2</div>
+                        <div class="map-node n3">3</div>
+                        <div class="map-node n4">4</div>
+                        <div class="map-node n5">5</div>
+                        <div class="map-node n6">6</div>
+                        <div class="map-node n7">7</div>
+
+                        <svg
+                            id="road-svg"
+                            viewBox="0 0 700 400">
+
+                        </svg>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <h3>
+                        Route Controls
+                    </h3>
+
+
+                    <div class="form-stack">
+
+                        <input
+                            id="route-source"
+                            type="number"
+                            min="0"
+                            max="7"
+                            placeholder="Source Node">
+
+                        <input
+                            id="route-destination"
+                            type="number"
+                            min="0"
+                            max="7"
+                            placeholder="Destination Node">
+
+
+                        <button
+                            class="primary-btn"
+                            onclick="calculateRoute()">
+
+                            Find Shortest Route
+
+                        </button>
+
+
+                        <hr>
+
+
+                        <input
+                            id="block-a"
+                            type="number"
+                            min="0"
+                            max="7"
+                            placeholder="Road Node A">
+
+                        <input
+                            id="block-b"
+                            type="number"
+                            min="0"
+                            max="7"
+                            placeholder="Road Node B">
+
+
+                        <button
+                            class="danger-btn"
+                            onclick="blockRoadGUI()">
+
+                            Block Road
+
+                        </button>
+
+
+                        <button
+                            class="secondary-btn"
+                            onclick="restoreRoadGUI()">
+
+                            Restore All Roads
+
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="route-result"
+                        class="route-result">
+
+                        Select source and destination.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ALGORITHM LAB -->
+
+        <section id="algorithms"
+                 class="page">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Algorithm Lab
+                    </h2>
+
+                    <p>
+                        DAA algorithms implemented
+                        in the RouteBite C backend.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="algorithm-grid"
+                class="algorithm-grid">
+
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS -->
+
+        <section id="analytics"
+                 class="page">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Performance Analytics
+                    </h2>
+
+                    <p>
+                        Algorithm complexity and
+                        benchmark overview.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <p>Merge Sort</p>
+
+                    <h3>O(n log n)</h3>
+
+                    <span>
+                        Stable sorting
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <p>Quick Sort</p>
+
+                    <h3>O(n log n)</h3>
+
+                    <span>
+                        Average case
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <p>Dijkstra</p>
+
+                    <h3>O(V²)</h3>
+
+                    <span>
+                        Current implementation
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <p>KMP</p>
+
+                    <h3>O(n+m)</h3>
+
+                    <span>
+                        Pattern matching
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h3>
+                    Algorithm Comparison
+                </h3>
+
+
+                <table>
+
+                    <thead>
+
+                    <tr>
+
+                        <th>Algorithm</th>
+                        <th>Paradigm</th>
+                        <th>Complexity</th>
+                        <th>RouteBite Application</th>
+
+                    </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                    <tr>
+                        <td>Merge Sort</td>
+                        <td>Divide & Conquer</td>
+                        <td>O(n log n)</td>
+                        <td>Order sorting</td>
+                    </tr>
+
+                    <tr>
+                        <td>Dijkstra</td>
+                        <td>Greedy</td>
+                        <td>O(V²)</td>
+                        <td>Shortest delivery route</td>
+                    </tr>
+
+                    <tr>
+                        <td>0/1 Knapsack</td>
+                        <td>Dynamic Programming</td>
+                        <td>O(nW)</td>
+                        <td>Rider capacity</td>
+                    </tr>
+
+                    <tr>
+                        <td>TSP</td>
+                        <td>Exact Optimization</td>
+                        <td>Exponential</td>
+                        <td>Multi-order routing</td>
+                    </tr>
+
+                    <tr>
+                        <td>KMP</td>
+                        <td>String Matching</td>
+                        <td>O(n+m)</td>
+                        <td>Delivery-log search</td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<div id="toast"
+     class="toast">
+
+</div>
+
+
+<script src="app.js"></script>
+<script src="backend.js"></script>
+<script src="demo.js"></script>
+
+</body>
+</html>

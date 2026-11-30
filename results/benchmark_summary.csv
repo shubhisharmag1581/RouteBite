@@ -1,0 +1,11 @@
+Algorithm,Typical_Time_Complexity,RouteBite_Use
+Merge Sort,O(n log n),Order Sorting
+Quick Sort,O(n log n) average,Order Sorting
+Binary Search,O(log n),Order Search
+Dijkstra,O(V^2),Shortest Route
+Bellman-Ford,O(VE),Route Comparison
+Floyd-Warshall,O(V^3),All Pairs Routes
+Prim,O(V^2),Minimum Spanning Tree
+Kruskal,Depends on edge sort,MST Comparison
+0/1 Knapsack,O(nW),Capacity Allocation
+KMP,O(n+m),Log Search
